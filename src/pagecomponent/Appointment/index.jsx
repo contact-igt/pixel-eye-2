@@ -1,10 +1,14 @@
 import HeroBanner from "@/common/HeroBanner";
 import dynamic from "next/dynamic";
-const Form = dynamic(() => import("@/component/Appointment/form"), {
-  ssr: false,
-});
 import { HERO_BANNER_CONTENT } from "@/constant/heroBannerContent";
 import styles from "./styles.module.css";
+
+// The form is client-only. Reserve its approximate height until it mounts so the
+// footer is not pushed down by the late insertion (layout shift).
+const Form = dynamic(() => import("@/component/Appointment/form"), {
+  ssr: false,
+  loading: () => <div className={styles.formPlaceholder} aria-hidden="true" />,
+});
 
 const AppointmentPageComponent = () => {
   const {

@@ -4,7 +4,7 @@ import BlogCategories from "./BlogCategories";
 import BlogRecentRelated from "./BlogRecentRelated";
 import CustomTemplateGrid from "./CustomTemplateGrid";
 import { adaptApiBlogToLocal } from "@/lib/blogAdapter";
-import { buildCategoryList, buildRecentBlogs, buildRelatedBlogs } from "@/lib/blogSidebarData";
+import { buildCategoryList, buildRecentBlogs, buildRelatedBlogs, toSuggestedBlogCard } from "@/lib/blogSidebarData";
 
 afterEach(cleanup);
 
@@ -37,6 +37,44 @@ describe("sidebar data helpers", () => {
   it("related only returns same-category posts and is empty without a category", () => {
     expect(buildRelatedBlogs(current, suggested, 5).map((b) => b.slug)).toEqual(["mid-cataract", "old-cataract"]);
     expect(buildRelatedBlogs({ slug: "x" }, suggested, 5)).toEqual([]);
+  });
+
+  it("prioritizes existing CMS editorial picks before verified treatment-cluster fallback", () => {
+    const article = { id: "1", slug: "what-is-keratoconus", relatedBlogIds: ["3"], categoryLabel: "", hero: { publishedAt: "2026-01-01" } };
+    const candidates = [
+      { id: "2", slug: "what-is-corneal-cross-linking", status: "published", hero: { publishedAt: "2026-03-01" } },
+      { id: "3", slug: "what-are-the-options-to-improve-vision-in-keratoconus", status: "published", hero: { publishedAt: "2026-02-01" } },
+      { id: "4", slug: "unrelated-draft", status: "draft", hero: { publishedAt: "2026-04-01" } },
+      { id: "5", slug: "unrelated-retina", status: "published", hero: { category: "Retina", publishedAt: "2026-05-01" } },
+    ];
+    expect(buildRelatedBlogs(article, candidates, 3).map(blog => blog.slug)).toEqual([
+      "what-are-the-options-to-improve-vision-in-keratoconus",
+      "what-is-corneal-cross-linking",
+    ]);
+  });
+
+  it("returns no forced recommendations for an unmapped article with no topic", () => {
+    expect(buildRelatedBlogs({ slug: "new-general-guide", categoryLabel: "", hero: {} }, suggested, 3)).toEqual([]);
+  });
+
+  it("excludes self, draft, deleted and duplicate candidates while keeping deterministic cluster ranking", () => {
+    const article = { id: "26", slug: "what-is-keratoconus", hero: { publishedAt: "2026-01-01" } };
+    const candidates = [
+      { id: "26", slug: "what-is-keratoconus", status: "published", hero: { publishedAt: "2026-05-01" } },
+      { id: "27", slug: "what-is-corneal-cross-linking", status: "published", hero: { publishedAt: "2026-03-01" } },
+      { id: "27-duplicate", slug: "what-is-corneal-cross-linking", status: "published", hero: { publishedAt: "2026-04-01" } },
+      { id: "28", slug: "what-are-the-options-to-improve-vision-in-keratoconus", status: "draft", hero: { publishedAt: "2026-06-01" } },
+      { id: "29", slug: "what-are-the-options-to-improve-vision-in-keratoconus", status: "published", deleted: true, hero: { publishedAt: "2026-07-01" } },
+    ];
+    expect(buildRelatedBlogs(article, candidates, 4).map(blog => blog.slug)).toEqual(["what-is-corneal-cross-linking"]);
+  });
+
+  it("serializes only compact card fields for suggested articles", () => {
+    const card = toSuggestedBlogCard({ ...suggested[0], contentHtml: "large article body", rawBlocksJson: { huge: true }, templateConfigJson: { many: "fields" } });
+    expect(card).toMatchObject({ slug: "old-cataract", hero: { title: "Old cataract" } });
+    expect(card).not.toHaveProperty("contentHtml");
+    expect(card).not.toHaveProperty("rawBlocksJson");
+    expect(card).not.toHaveProperty("templateConfigJson");
   });
 });
 

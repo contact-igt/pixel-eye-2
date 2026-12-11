@@ -83,9 +83,9 @@ export default function DoctorProfile({ doctor }) {
 
           <div className={styles.profileIntro}>
             <p className={styles.eyebrow}>{doctor.role}</p>
-            <h1 id="doctor-profile-title" className={styles.name}>
+            <h2 id="doctor-profile-title" className={styles.name}>
               {doctor.name}
-            </h1>
+            </h2>
             <p className={styles.credentials}>{doctor.credentials}</p>
             <p className={styles.specialty}>{doctor.specialty}</p>
 

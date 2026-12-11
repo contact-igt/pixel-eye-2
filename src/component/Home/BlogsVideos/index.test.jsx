@@ -77,6 +77,18 @@ describe("service -> blog category matching", () => {
     ];
     expect(pickBlogsForService(list, "cataract").map((b) => b.slug)).toEqual(["b", "d", "c", "e"]);
   });
+
+  it("uses explicit content relationships when CMS category fields are blank", () => {
+    const list = [
+      { slug: "what-is-corneal-cross-linking", status: "published", hero: { category: "", publishedAt: "2026-01-01" } },
+      { slug: "what-is-keratoconus", status: "published", hero: { category: "", publishedAt: "2026-02-01" } },
+      { slug: "unrelated", status: "published", hero: { category: "", publishedAt: "2026-03-01" } },
+    ];
+    expect(pickBlogsForService(list, "keratoconus").map(item => item.slug)).toEqual([
+      "what-is-keratoconus",
+      "what-is-corneal-cross-linking",
+    ]);
+  });
 });
 
 describe("BlogsVideos on a service page", () => {

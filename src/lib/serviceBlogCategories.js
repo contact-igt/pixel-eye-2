@@ -1,3 +1,5 @@
+import { getArticleSlugsForTreatment } from "@/lib/seo/contentRelationships";
+
 /**
  * Maps each service page to the blog "Category" values that belong to it.
  *
@@ -37,8 +39,13 @@ export function blogMatchesService(blog, serviceSlug) {
 
 /** Newest published blogs whose category belongs to the service, at most `limit` (default 4). */
 export function pickBlogsForService(blogs = [], serviceSlug, limit = 4) {
-  return (Array.isArray(blogs) ? blogs : [])
-    .filter((blog) => blog?.slug && blogMatchesService(blog, serviceSlug))
-    .sort((a, b) => publishedTime(b) - publishedTime(a))
+  const list = Array.isArray(blogs) ? blogs.filter(blog => blog?.slug && (!blog.status || blog.status === "published")) : [];
+  const mappedSlugs = new Set(getArticleSlugsForTreatment(serviceSlug));
+  const ordered = [...list].sort((a, b) => publishedTime(b) - publishedTime(a));
+  const mapped = ordered.filter(blog => mappedSlugs.has(blog.slug));
+  const categoryFallback = ordered.filter(blog => !mappedSlugs.has(blog.slug) && blogMatchesService(blog, serviceSlug));
+  const seen = new Set();
+  return [...mapped, ...categoryFallback]
+    .filter(blog => !seen.has(blog.slug) && seen.add(blog.slug))
     .slice(0, Math.max(1, limit));
 }

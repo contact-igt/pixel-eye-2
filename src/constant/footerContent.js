@@ -23,39 +23,39 @@ export const FOOTER_CONTENT = {
   ],
   contacts: [
     {
-      icon: "/assets/Footer/call.png",
+      iconType: "call",
       text: "070750 08561",
       href: "tel:+917075008561",
     },
     {
-      icon: "/assets/Footer/mail.png",
+      iconType: "mail",
       text: "info@pixeleyehospitals.com",
       href: "mailto:info@pixeleyehospitals.com",
     },
     {
-      icon: "/assets/Footer/location.png",
+      iconType: "location",
       text: "Fourth Floor, Commercial Complex PNR Highnest, 1-2-22/PNRHN/3/B, Dharma Reddy Colony Phase II, Kukatpally Housing Board Colony, Hyderabad, Telangana 500085",
       href: "https://maps.app.goo.gl/CXDMTLygtXTCMnn79",
     },
     {
-      icon: "/assets/Footer/location.png",
+      iconType: "location",
       text: "TRT 1190, Ground Floor, Bansal Residency, Beside Sanath Nagar Police Station, Sanath Nagar main road, Hyderabad, Telangana 500018",
       href: "https://maps.app.goo.gl/FYb1KroqrsFQWX7z8",
     },
   ],
   social: [
     {
-      icon: "/assets/Footer/facbook.png",
+      iconType: "facebook",
       label: "Facebook",
       href: "https://www.facebook.com/pixeleyehospital/",
     },
     {
-      icon: "/assets/Footer/whatsapps.png",
+      iconType: "whatsapp",
       label: "WhatsApp",
       href: "https://wa.me/917075008561",
     },
     {
-      icon: "/assets/Footer/instagram.png",
+      iconType: "instagram",
       label: "Instagram",
       href: "https://www.instagram.com/pixeleyehospital?igsh=aDVxYm9tNXFwMm9i",
     },

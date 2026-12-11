@@ -47,7 +47,7 @@ const CataractFaq = ({
             <div className={styles["cataract-faq__title-bubble"]}>
               <h3 id={`${sectionId}-title`}>{faq.title}</h3>
             </div>
-            <img
+            <img loading="lazy" decoding="async"
               src={faq.image}
               alt={faq.imageAlt || ""}
               className={styles["cataract-faq__image"]}

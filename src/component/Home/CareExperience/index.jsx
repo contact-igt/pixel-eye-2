@@ -1,4 +1,4 @@
-import Image from "next/image";
+import AssetImage from "@/common/AssetImage";
 import { HOME_CONTENT } from "@/constant/homeContent";
 import RevealOnView from "@/common/RevealOnView";
 import styles from "./styles.module.css";
@@ -32,22 +32,14 @@ const CareExperience = () => {
             rootMargin="0px 0px -8% 0px"
           >
             <div className={styles.imageWrap}>
-              <Image
+              <AssetImage
                 src={image.src}
+                sources={[{ src: mobileImage.src, fallbackSrc: mobileImage.src, media: "(max-width: 991px)" }]}
                 alt={image.alt}
                 fill
-                className={`${styles.image} ${styles.desktopImage}`}
+                className={styles.image}
                 sizes="(max-width: 991px) 100vw, 560px"
-                priority
-                draggable={false}
-              />
-              <Image
-                src={mobileImage.src}
-                alt={mobileImage.alt}
-                fill
-                className={`${styles.image} ${styles.mobileImage}`}
-                sizes="(max-width: 991px) 100vw, 560px"
-                priority={false}
+                loading="lazy"
                 draggable={false}
               />
             </div>

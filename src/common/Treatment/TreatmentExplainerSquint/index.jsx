@@ -39,9 +39,9 @@ const TreatmentExplainerSquint = ({ explainer, slug = "treatment" }) => {
 
   return (
     <section className={styles.explainer} aria-labelledby={titleId}>
-      <h1 id={titleId} className={styles.title}>
+      <h2 id={titleId} className={styles.title}>
         {explainer.title}
-      </h1>
+      </h2>
 
       <div className={styles.copy}>
         {explainer.paragraphs.map((paragraph, index) => (

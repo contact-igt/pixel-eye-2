@@ -80,6 +80,8 @@ const ProcessVideos = () => {
                       >
                         <div className={styles.thumbWrap}>
                           <img
+                            loading="lazy"
+                            decoding="async"
                             src={video.image}
                             alt={video.title}
                             className={styles.thumb}
@@ -111,6 +113,8 @@ const ProcessVideos = () => {
                   >
                     <div className={styles.thumbWrap}>
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={video.image}
                         alt={video.title}
                         className={styles.thumb}

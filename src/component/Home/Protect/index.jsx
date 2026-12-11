@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import Image from "next/image";
+import AssetImage from "@/common/AssetImage";
 import { HOME_CONTENT } from "@/constant/homeContent";
 import Button from "@/common/Button";
 import RevealOnView from "@/common/RevealOnView";
@@ -21,28 +21,7 @@ const Protect = () => {
   const maxPosition = 100;
   const [sliderPosition, setSliderPosition] = useState(85);
   const [isDragging, setIsDragging] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef(null);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 767px)");
-
-    const updateIsMobile = () => {
-      setIsMobile(mediaQuery.matches);
-    };
-
-    updateIsMobile();
-    mediaQuery.addEventListener("change", updateIsMobile);
-
-    return () => {
-      mediaQuery.removeEventListener("change", updateIsMobile);
-    };
-  }, []);
-
-  const activeBeforeImage = isMobile
-    ? beforembImage || beforeImage
-    : beforeImage;
-  const activeAfterImage = isMobile ? aftermbImage || afterImage : afterImage;
 
   const handleMove = useCallback(
     (clientX) => {
@@ -99,13 +78,14 @@ const Protect = () => {
       <div className={styles.bannerFrame} ref={containerRef}>
         {/* Background / After Image */}
         <div className={styles.imageLayer}>
-          <Image
-            src={activeAfterImage.src}
-            alt={activeAfterImage.alt}
+          <AssetImage
+            src={afterImage.src}
+            sources={[{ src: aftermbImage.src, fallbackSrc: aftermbImage.src, media: "(max-width: 767px)" }]}
+            alt={afterImage.alt}
             fill
             sizes="100vw"
             className={styles.slideImage}
-            priority
+            loading="lazy"
             draggable={false}
           />
         </div>
@@ -115,13 +95,14 @@ const Protect = () => {
           className={styles.imageLayer}
           style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
         >
-          <Image
-            src={activeBeforeImage.src}
-            alt={activeBeforeImage.alt}
+          <AssetImage
+            src={beforeImage.src}
+            sources={[{ src: beforembImage.src, fallbackSrc: beforembImage.src, media: "(max-width: 767px)" }]}
+            alt={beforeImage.alt}
             fill
             sizes="100vw"
             className={styles.slideImage}
-            priority
+            loading="lazy"
             draggable={false}
           />
         </div>
@@ -148,7 +129,7 @@ const Protect = () => {
           onMouseDown={() => setIsDragging(true)}
           onTouchStart={() => setIsDragging(true)}
         >
-          <Image
+          <AssetImage
             src={handleImage.src}
             alt={handleImage.alt}
             fill

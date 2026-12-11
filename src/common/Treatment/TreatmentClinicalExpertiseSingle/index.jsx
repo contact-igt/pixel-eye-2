@@ -42,7 +42,7 @@ const TreatmentClinicalExpertiseSingle = ({ data, slug = "treatment" }) => {
         <div className={styles["clinical-expertise__card"]}>
           <div className={styles["clinical-expertise__card-bg-wrapper"]}>
             {data.cardBg && (
-              <img
+              <img loading="lazy" decoding="async"
                 src={data.cardBg}
                 alt={data.cardBgAlt || ""}
                 className={styles["clinical-expertise__card-bg"]}
@@ -62,7 +62,7 @@ const TreatmentClinicalExpertiseSingle = ({ data, slug = "treatment" }) => {
             </div>
           </div>
 
-          <img
+          <img loading="lazy" decoding="async"
             src={doctorSrc}
             alt={doctorAlt}
             className={styles["clinical-expertise__doctor"]}

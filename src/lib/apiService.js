@@ -6,6 +6,7 @@
  */
 
 import config from "./config.js";
+import { UpstreamHttpError, withBoundedRetry } from "./boundedRetry.js";
 
 const configuredApiBase = typeof config.api.base === 'string' ? config.api.base.trim() : '';
 const API_BASE = configuredApiBase.startsWith('http://') || configuredApiBase.startsWith('https://') ? (configuredApiBase.endsWith('/') ? configuredApiBase.slice(0, -1) : configuredApiBase) : 'http://localhost:5000/api/v1';
@@ -44,21 +45,74 @@ export async function fetchBlogBySlug(slug) {
 }
 
 /**
- * Fetch all published blog slugs (used for getStaticPaths).
+ * Fetch a single published blog by slug, distinguishing a genuinely missing article
+ * from a temporary upstream failure. Used by getStaticProps so a transient API error
+ * never turns a valid article into a cached 404.
+ * @param {string} slug
+ * @returns {Promise<{ status: "ok"|"not_found"|"error", data: object|null }>}
+ */
+export async function fetchBlogBySlugResult(slug) {
+  try {
+    return await withBoundedRetry(async () => {
+      const res = await fetch(apiUrl(`/public/blogs/${encodeURIComponent(slug)}`), {
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(10000),
+      });
+      if (res.status === 404) return { status: "not_found", data: null };
+      // Transient statuses throw so the bounded retry can re-attempt; other statuses are final.
+      if (!res.ok) {
+        if (res.status === 408 || res.status === 425 || res.status === 429 || res.status >= 500) {
+          throw new UpstreamHttpError(`Blog API responded with HTTP ${res.status}`, res.status);
+        }
+        return { status: "error", data: null };
+      }
+      const json = await res.json();
+      if (!json.success || !json.data) return { status: "error", data: null };
+      return { status: "ok", data: json.data };
+    });
+  } catch (err) {
+    console.error(`[apiService] fetchBlogBySlugResult(${slug}) failed:`, err);
+    return { status: "error", data: null };
+  }
+}
+
+/**
+ * Fetch one page of published blogs and THROW on any failure (used by the sitemap, which
+ * must never mistake an upstream failure for an empty list).
+ * @returns {Promise<{ items: object[], pagination: object|null }>}
+ */
+export async function fetchPublishedBlogsPage(page = 1, limit = 100, signal) {
+  const timeout = AbortSignal.timeout(8000);
+  const res = await fetch(apiUrl(`/public/blogs?page=${page}&limit=${limit}`), {
+    signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
+  });
+  if (!res.ok) throw new UpstreamHttpError(`Blog API responded with HTTP ${res.status}`, res.status);
+  const json = await res.json();
+  if (!json.success || !json.data) throw new Error("Blog API returned an unsuccessful payload");
+  const items = Array.isArray(json.data) ? json.data : json.data.items;
+  if (!Array.isArray(items)) throw new Error("Blog API payload has no items array");
+  return { items, pagination: Array.isArray(json.data) ? null : json.data.pagination || null };
+}
+
+/**
+ * Static-generation variant of fetchPublishedBlogsPage with a bounded retry (3 attempts, 8 s
+ * timeout each, 0.4 s then 0.8 s backoff) for transient failures only. Still THROWS when the
+ * upstream stays unavailable, so a build/ISR run never ships or caches an empty listing.
+ * Not for the sitemap, which has its own deadline and cancellation budget.
+ */
+export function fetchPublishedBlogsPageResilient(page = 1, limit = 100) {
+  return withBoundedRetry(() => fetchPublishedBlogsPage(page, limit));
+}
+
+/**
+ * Fetch the published blog slugs used by getStaticPaths.
+ * A valid empty response is allowed; a failed request must propagate so a build
+ * cannot mistake an unavailable API for an empty published-blog inventory.
  * @returns {Promise<string[]>} array of slug strings
  */
 export async function fetchPublishedBlogSlugs() {
-  try {
-    const res = await fetch(apiUrl("/public/blogs?page=1&limit=200"));
-    if (!res.ok) return [];
-    const json = await res.json();
-    if (!json.success || !json.data) return [];
-    const items = Array.isArray(json.data) ? json.data : (json.data.items || []);
-    return items.map((blog) => blog.slug).filter(Boolean);
-  } catch (err) {
-    console.error("[apiService] fetchPublishedBlogSlugs failed:", err);
-    return [];
-  }
+  const { items } = await fetchPublishedBlogsPageResilient(1, 200);
+  return items.map((blog) => blog.slug).filter(Boolean);
 }
 
 /**

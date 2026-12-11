@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./src/test/setup.js"],
+    exclude: ["**/node_modules/**", "**/dist/**", "docs/seo/repository-recovery/isolated-candidate/**"],
     pool: "threads",
     maxWorkers: 1,
     fileParallelism: false,

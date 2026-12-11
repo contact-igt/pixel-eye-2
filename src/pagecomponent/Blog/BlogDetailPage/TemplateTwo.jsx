@@ -44,6 +44,7 @@ export default function TemplateTwo({ blog }) {
               variant="template-2"
               suggestedBlogs={blog.suggestedBlogs}
               currentSlug={blog.slug}
+              currentBlog={blog}
             />
           </article>
           {blog.sidebarBlocks?.length ? (
@@ -56,7 +57,7 @@ export default function TemplateTwo({ blog }) {
           ) : null}
         </div>
       </BlogContainer>
-      <SuggestedReads />
+      <SuggestedReads currentBlog={blog} suggestedBlogs={blog.suggestedBlogs} />
     </>
   );
 }

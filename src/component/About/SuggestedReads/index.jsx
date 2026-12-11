@@ -7,6 +7,7 @@ import { ABOUT_CONTENT } from "@/constant/aboutContent";
 import RevealOnView from "@/common/RevealOnView";
 import { fetchPublishedBlogs } from "@/lib/apiService";
 import { adaptApiBlogListToLocal } from "@/lib/blogAdapter";
+import { buildRelatedBlogs } from "@/lib/blogSidebarData";
 import styles from "./styles.module.css";
 
 const ReadCard = ({ item, mobile = false }) => {
@@ -27,16 +28,28 @@ const ReadCard = ({ item, mobile = false }) => {
     </article>
   );
 };
-const SuggestedReads = () => {
+const SuggestedReads = ({ currentBlog, suggestedBlogs = [] }) => {
   const { heading, subtitle } = ABOUT_CONTENT.suggestedReads;
   const [apiReads, setApiReads] = useState([]);
   const demoReads = ABOUT_CONTENT.suggestedReads.reads;
-  const reads = [...apiReads, ...demoReads.slice(apiReads.length)].slice(0, 3);
+  const articleReads = currentBlog
+    ? buildRelatedBlogs(currentBlog, suggestedBlogs, 3).map((blog, index) => ({
+        id: blog.id || blog.slug,
+        featured: index === 0,
+        title: blog.hero?.title || "Suggested read",
+        description: blog.hero?.excerpt || "",
+        date: blog.hero?.publishedAt ? new Date(blog.hero.publishedAt).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "",
+        image: blog.hero?.coverImage || "/assets/About/blogbg.png",
+        href: `/blog/${blog.slug}`,
+      }))
+    : [];
+  const reads = currentBlog ? articleReads : [...apiReads, ...demoReads.slice(apiReads.length)].slice(0, 3);
   const featuredRead = reads.find((item) => item.featured);
   const sideReads = reads.filter((item) => !item.featured);
   const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
 
   useEffect(() => {
+    if (currentBlog) return undefined;
     let active = true;
     async function loadSuggestedReads() {
       const apiBlogs = await fetchPublishedBlogs(1, 50);
@@ -55,7 +68,7 @@ const SuggestedReads = () => {
     }
     loadSuggestedReads();
     return () => { active = false; };
-  }, []);
+  }, [currentBlog]);
   const mobileVisibleReads =
     sideReads.length === 1
       ? [sideReads[0]]
@@ -67,6 +80,7 @@ const SuggestedReads = () => {
         : [];
 
   useEffect(() => {
+    if (currentBlog) return undefined;
     if (sideReads.length < 2) return undefined;
 
     const timer = window.setInterval(() => {
@@ -74,7 +88,9 @@ const SuggestedReads = () => {
     }, 2600);
 
     return () => window.clearInterval(timer);
-  }, [sideReads.length]);
+  }, [sideReads.length, currentBlog]);
+
+  if (currentBlog && !reads.length) return null;
 
   return (
     <section className={styles.section} aria-labelledby="suggested-reads-title">

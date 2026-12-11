@@ -42,7 +42,7 @@ const TreatmentFaq = ({ data, slug = "treatment" }) => {
             <div className={styles["treatment-faq__title-bubble"]}>
               <h3 id={`${slug}-faq-title`}>{data.title}</h3>
             </div>
-            <img
+            <img loading="lazy" decoding="async"
               src={data.image}
               alt={data.imageAlt || ""}
               className={styles["treatment-faq__image"]}

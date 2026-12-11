@@ -280,6 +280,7 @@ export function adaptApiBlogToLocal(apiData) {
     id: apiData.id,
     slug: apiData.slug,
     status: apiData.status,
+    modifiedAt: apiData.updated_at || null,
 
     // Template routing
     template: templateKey, // "template-1" | "template-2"

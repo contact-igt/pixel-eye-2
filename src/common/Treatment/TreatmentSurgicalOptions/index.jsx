@@ -34,7 +34,7 @@ const TreatmentSurgicalOptions = ({ data, slug = "treatment" }) => {
           {options.map((option) => (
             <div className={styles["surgical-options__card"]} key={option.id}>
               <div className={styles["surgical-options__media"]}>
-                <img
+                <img loading="lazy" decoding="async"
                   src={option.image}
                   alt={option.imageAlt || option.title}
                   className={styles["surgical-options__img"]}

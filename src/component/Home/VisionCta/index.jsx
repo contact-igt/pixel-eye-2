@@ -1,4 +1,4 @@
-import Image from "next/image";
+import AssetImage from "@/common/AssetImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { HOME_CONTENT } from "@/constant/homeContent";
@@ -14,22 +14,14 @@ const VisionCta = () => {
         <h2 className={styles.title}>{title}</h2>
 
         <div className={styles.frame}>
-          <Image
+          <AssetImage
             src={image.src}
+            sources={[{ src: "/assets/Home/substract-mb1.png", media: "(max-width: 767px)" }]}
             alt={image.alt}
             fill
-            className={`${styles.image} ${styles.imageDesktop}`}
-            sizes="(max-width: 767px) 1px, (max-width: 1400px) 100vw, 1400px"
-            priority
-            draggable={false}
-          />
-          <Image
-            src="/assets/Home/substract-mb1.png"
-            alt={image.alt}
-            fill
-            className={`${styles.image} ${styles.imageMobile}`}
-            sizes="(max-width: 767px) 100vw, 1px"
-            priority
+            className={styles.image}
+            sizes="100vw"
+            loading="lazy"
             draggable={false}
           />
 

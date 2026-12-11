@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import Button from "@/common/Button";
+import AssetImage from "@/common/AssetImage";
 import styles from "./styles.module.css";
 import submitForm from "@/lib/formService";
 import { submitPrivyrLead } from "@/lib/privyrLead";
@@ -390,12 +391,12 @@ const Form = () => {
       className={styles["specialist-form-section"]}
       aria-labelledby="specialist-form-title"
     >
-      <div className={styles["form-watermark"]} aria-hidden="true" />
+      <AssetImage src="/assets/Appointment/Clip path group.png" alt="" aria-hidden="true" className={styles["form-watermark"]} loading="lazy" />
 
       <form className={styles["specialist-form"]} onSubmit={handleSubmit}>
-        <h1 id="specialist-form-title">
+        <h2 id="specialist-form-title">
           HELP US CHOOSE THE RIGHT SPECIALIST FOR YOU
-        </h1>
+        </h2>
 
         <div className={styles["form-grid"]}>
           <TextField

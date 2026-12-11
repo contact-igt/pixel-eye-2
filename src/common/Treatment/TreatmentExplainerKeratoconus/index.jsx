@@ -41,9 +41,9 @@ const TreatmentExplainerKeratoconus = ({ explainer, slug = "treatment" }) => {
     <section className={styles.explainer} aria-labelledby={titleId}>
       <div className={styles.inner}>
         <div className={styles.copyColumn}>
-          <h1 id={titleId} className={styles.title}>
+          <h2 id={titleId} className={styles.title}>
             {explainer.title}
-          </h1>
+          </h2>
 
           <div className={styles.paragraphs}>
             {explainer.paragraphs.map((paragraph, index) => (

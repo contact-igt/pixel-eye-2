@@ -4,6 +4,8 @@ import BannerNav from "@/common/BannerNav";
 import RevealOnView from "@/common/RevealOnView";
 import { HOME_CONTENT } from "@/constant/homeContent";
 import Button from "@/common/Button";
+import AssetImage from "@/common/AssetImage";
+import { heroImageProps } from "@/lib/heroImage";
 import styles from "./styles.module.css";
 
 export default function Banner() {
@@ -33,24 +35,27 @@ export default function Banner() {
             className={styles.bannerImageTrack}
             style={{ transform: `translateX(-${activeSlideIndex * 50}%)` }}
           >
-            {slides.map((slide, index) => (
-              <div
-                key={`${slide.image.src}-${index}`}
-                className={styles.bannerImageSlide}
-              >
-                <picture>
-                  <source
-                    media="(max-width: 767px)"
-                    srcSet={slide.image.mobileSrc || slide.image.src}
-                  />
-                  <img
+            {slides.map((slide, index) => {
+              const desktopDimensions = heroImageProps(slide.image.src);
+              return (
+                <div
+                  key={`${slide.image.src}-${index}`}
+                  className={styles.bannerImageSlide}
+                >
+                  <AssetImage
                     src={slide.image.src}
+                    sources={[{ src: slide.image.mobileSrc, fallbackSrc: slide.image.mobileSrc, media: "(max-width: 767px)" }]}
                     alt={slide.image.alt}
+                    width={desktopDimensions.width}
+                    height={desktopDimensions.height}
+                    loading={index === 0 ? "eager" : "lazy"}
+                    priority={index === 0}
+                    sizes="100vw"
                     className={styles.bannerImage}
                   />
-                </picture>
-              </div>
-            ))}
+                </div>
+              );
+            })}
           </div>
         </div>
 

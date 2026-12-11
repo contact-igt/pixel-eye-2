@@ -39,10 +39,11 @@ export default function TemplateOne({ blog }) {
             variant="template-1"
             suggestedBlogs={blog.suggestedBlogs}
             currentSlug={blog.slug}
+            currentBlog={blog}
           />
         </div>
       </BlogContainer>
-      <SuggestedReads />
+      <SuggestedReads currentBlog={blog} suggestedBlogs={blog.suggestedBlogs} />
     </>
   );
 }

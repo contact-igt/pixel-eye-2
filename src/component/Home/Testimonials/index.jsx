@@ -1,4 +1,5 @@
-import { useEffect, useState, useRef } from "react";
+import { useState, useRef, useSyncExternalStore } from "react";
+import AssetImage from "@/common/AssetImage";
 import { HOME_CONTENT } from "@/constant/homeContent";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -7,17 +8,15 @@ import styles from "./styles.module.css";
 import TestimonialCard from "@/component/Home/TestimonialCard";
 import Button from "@/common/Button";
 
+const subscribeNoop = () => () => {};
+
 const Testimonials = () => {
   const { testimonials } = HOME_CONTENT;
   const { title, subtitle, clients, items, cta } = testimonials;
   const duplicatedItems = [...items, ...items, ...items];
   const [active, setActive] = useState(2);
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const sliderRef = useRef(null);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   // Settings for auto-scroll loop (2 second pause, scrolls right-to-left)
   const settings = {
@@ -67,8 +66,10 @@ const Testimonials = () => {
 
           <div className={styles.mosaicWrap} aria-hidden>
             {clients.map((client, i) => (
-              <img
+              <AssetImage
                 key={i}
+                loading="lazy"
+                decoding="async"
                 src={client.src}
                 alt={client.alt}
                 className={styles.clientImg}

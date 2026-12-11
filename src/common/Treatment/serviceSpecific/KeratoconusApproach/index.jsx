@@ -20,7 +20,7 @@ export const KeratoconusApproach = () => {
       <div className="container-fluid">
         <div className={styles.approachbg}>
           <div className={styles.bgimg}>
-            <img
+            <img loading="lazy" decoding="async"
               src="/assets/Service/keratoconus/Subtract (2).png"
               className={`${styles.kerapbg} img-fluid `}
               alt=""
@@ -55,7 +55,7 @@ export const KeratoconusApproach = () => {
                       key={option.id}
                     >
                       <div className={styles["surgical-options__media"]}>
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={cataractOption?.image || option.image}
                           alt={
                             cataractOption?.imageAlt ||
@@ -88,7 +88,7 @@ export const KeratoconusApproach = () => {
 
           {cardOne ? (
             <div className={styles.approchcard1}>
-              <img
+              <img loading="lazy" decoding="async"
                 src={cardOne.image}
                 alt={cardOne.imageAlt || cardOne.title}
                 className={styles.approachCardImage}
@@ -105,7 +105,7 @@ export const KeratoconusApproach = () => {
 
           {cardThree ? (
             <div className={styles.approchcard2}>
-              <img
+              <img loading="lazy" decoding="async"
                 src={cardThree.image}
                 alt={cardThree.imageAlt || cardThree.title}
                 className={styles.approachCardImage}
@@ -122,7 +122,7 @@ export const KeratoconusApproach = () => {
 
           {cardTwo ? (
             <div className={styles.approchcard3}>
-              <img
+              <img loading="lazy" decoding="async"
                 src={cardTwo.image}
                 alt={cardTwo.imageAlt || cardTwo.title}
                 className={styles.approachCardImage}
@@ -138,7 +138,7 @@ export const KeratoconusApproach = () => {
           ) : null}
 
           <div className={styles.approchcard4}>
-            <img
+            <img loading="lazy" decoding="async"
               src="/assets/Service/keratoconus/k4.png"
               alt="Intracorneal ring segments treatment"
               className={styles.approachCardImage}

@@ -1,7 +1,11 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
+import { heroImageProps } from "@/lib/heroImage";
+import AssetImage from "@/common/AssetImage";
 import BannerNav from "@/common/BannerNav";
 import Button from "@/common/Button";
 import styles from "./styles.module.css";
+
+const subscribeNoop = () => () => {};
 
 /**
  * Shared inner-page hero banner ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â Appointment, Service, future pages.
@@ -26,6 +30,7 @@ export default function HeroBanner({
   mobileImageMedia = "(max-width: 767px)",
   mobileOverlay,
   title,
+  titleAs: TitleTag = "h1",
   subtitle,
   rightSlot = "nabh",
   navTheme = "light",
@@ -45,15 +50,18 @@ export default function HeroBanner({
   copyClassName = "",
   tabletMobile = false,
 }) {
-  const [mounted, setMounted] = useState(false);
+  // false on the server and during hydration, true afterwards (drives the copy entrance animation).
+  const mounted = useSyncExternalStore(subscribeNoop, () => true, () => false);
   const isAboutMasked = variant === "aboutMasked";
   const isdoctorMasked = variant === "doctorMasked";
   const isserviceMasked = variant === "serviceMasked";
   const iscontactMasked = variant === "contactMasked";
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+
+  const desktopHero = heroImageProps(image);
+  const heroAspectRatio = height === "short"
+    ? undefined
+    : `${desktopHero.width || 1500} / ${desktopHero.height || 667}`;
 
   return (
     <section
@@ -63,28 +71,22 @@ export default function HeroBanner({
         className={`${styles.bannerFrame} ${height === "short" ? styles.frameShort : ""} ${
           isAboutMasked ? styles.aboutMaskedFrame : ""
         } ${frameClassName}`.trim()}
+        style={heroAspectRatio ? { "--hero-aspect-ratio": heroAspectRatio } : undefined}
       >
         {/* Background image */}
-        {mobileImage ? (
-          <picture>
-            <source media={tabletMobile ? "(max-width: 991px)" : mobileImageMedia} srcSet={mobileImage} />
-            <img
-              className={`${styles.image} ${imageClassName}`.trim()}
-              src={image}
-              alt=""
-              aria-hidden="true"
-              style={{ objectPosition: imagePosition }}
-            />
-          </picture>
-        ) : (
-          <img
-            className={`${styles.image} ${imageClassName}`.trim()}
-            src={image}
-            alt=""
-            aria-hidden="true"
-            style={{ objectPosition: imagePosition }}
-          />
-        )}
+        <AssetImage
+          src={image}
+          sources={mobileImage ? [{ src: mobileImage, fallbackSrc: mobileImage, media: tabletMobile ? "(max-width: 991px)" : mobileImageMedia }] : []}
+          width={desktopHero.width}
+          height={desktopHero.height}
+          fill
+          sizes="100vw"
+          priority
+          alt=""
+          aria-hidden="true"
+          className={`${styles.image} ${imageClassName}`.trim()}
+          style={{ objectPosition: imagePosition }}
+        />
 
         {/* Subtle gradient overlay ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â only when showOverlay is true */}
         {showOverlay && <div className={styles.overlay} aria-hidden="true" />}
@@ -101,7 +103,7 @@ export default function HeroBanner({
           <div
             className={`${styles.copy} ${mobileCopyLayout === "treatment" ? styles.treatmentCopyMobile : ""} ${mounted ? styles.copyVisible : ""} ${copyClassName}`.trim()}
           >
-            {title && <h1 className={styles.title}>{title}</h1>}
+            {title && <TitleTag className={styles.title}>{title}</TitleTag>}
             {subtitle && <p className={styles.subtitle}>{subtitle}</p>}
             {cta && (
               <div className={`${styles.bannerCtaWrap} ${hideCtaOnMobile ? styles.bannerCtaWrapHiddenMobile : ""}`.trim()}>

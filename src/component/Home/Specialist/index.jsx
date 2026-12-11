@@ -1,4 +1,4 @@
-import Image from "next/image";
+import AssetImage from "@/common/AssetImage";
 import { HOME_CONTENT } from "@/constant/homeContent";
 import { DOCTORS_CONTENT } from "@/constant/doctorsContent";
 import styles from "./styles.module.css";
@@ -14,13 +14,12 @@ const Specialist = () => {
     <section className={styles.specialistSection}>
       <div className={styles.frame}>
         <div className={styles.bgWrap}>
-          <Image
+          <AssetImage
             src={background.src}
             alt={background.alt}
             fill
             className={styles.bgImage}
             sizes="(max-width: 640px) 220px, (max-width: 991px) 420px, 520px"
-            priority
             draggable={false}
           />
         </div>
@@ -34,13 +33,12 @@ const Specialist = () => {
                   key={doc.id}
                   className={`${styles.doctor} ${idx === 0 ? styles.left : styles.right} ${styles.doctorActive}`}
                 >
-                  <Image
+                  <AssetImage
                     src={doc.image}
                     alt={doc.name}
                     width={320}
                     height={480}
                     className={styles.doctorImage}
-                    priority={idx === 0}
                     draggable={false}
                   />
 

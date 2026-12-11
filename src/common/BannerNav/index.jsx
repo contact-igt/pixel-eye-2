@@ -1,5 +1,6 @@
-﻿import Image from "next/image";
-import Link from "next/link";
+﻿import Link from "next/link";
+import AssetImage from "@/common/AssetImage";
+import FooterIcon from "@/common/Footer/FooterIcon";
 import { useEffect, useState } from "react";
 import RevealOnView from "@/common/RevealOnView";
 import { NAV_CONTENT } from "@/constant/navContent";
@@ -247,20 +248,13 @@ export default function BannerNav({
               className={`${styles.logoCard} ${cardBg === "white" ? styles.cardWhite : ""}`.trim()}
             >
               <Link href="/" aria-label={logo.alt}>
-                <Image
+                <AssetImage
                   src={logo.src}
+                  sources={[{ src: logo.mobileSrc, fallbackSrc: logo.mobileSrc, media: "(max-width: 991px)" }]}
                   alt={logo.alt}
                   width={logo.width}
                   height={logo.height}
-                  className={`${styles.logo} ${styles.logoDesktop}`}
-                  priority
-                />
-                <Image
-                  src={logo.mobileSrc}
-                  alt={logo.alt}
-                  width={logo.width}
-                  height={logo.height}
-                  className={`${styles.logo} ${styles.logoMobile}`}
+                  className={styles.logo}
                   priority
                 />
               </Link>
@@ -333,32 +327,25 @@ export default function BannerNav({
             >
               {showMobileNabhBadge && (
                 <div className={styles.aboutMobileBadge} aria-hidden="true">
-                  <Image
+                  <AssetImage
                     src={nabhBadge.mobileSrc}
                     alt={nabhBadge.alt}
                     width={nabhBadge.width}
                     height={nabhBadge.height}
                     className={styles.nabhBadge}
-                    priority
+                    loading="lazy"
                   />
                 </div>
               )}
               {rightSlot === "nabh" ? (
                 <>
-                  <Image
+                  <AssetImage
                     src={nabhBadge.src}
+                    sources={[{ src: nabhBadge.mobileSrc, fallbackSrc: nabhBadge.mobileSrc, media: "(max-width: 991px)" }]}
                     alt={nabhBadge.alt}
                     width={nabhBadge.width}
                     height={nabhBadge.height}
-                    className={`${styles.nabhBadge} ${styles.nabhBadgeDesktop}`}
-                    priority
-                  />
-                  <Image
-                    src={nabhBadge.mobileSrc}
-                    alt={nabhBadge.alt}
-                    width={nabhBadge.width}
-                    height={nabhBadge.height}
-                    className={`${styles.nabhBadge} ${styles.nabhBadgeMobile}`}
+                    className={styles.nabhBadge}
                     priority
                   />
                 </>
@@ -389,8 +376,10 @@ export default function BannerNav({
         className={`${styles.sidebar} ${isSidebarOpen ? styles.sidebarOpen : ""} ${isLight ? styles.sidebarLight : ""}`}
       >
         <div className={styles.sidebarContent}>
-          <div className={styles.sidebarHeader}>
-            <Image
+          {isSidebarOpen && (
+            <>
+              <div className={styles.sidebarHeader}>
+            <AssetImage
               src={logo.src}
               alt={logo.alt}
               width={120}
@@ -497,12 +486,7 @@ export default function BannerNav({
                       className={styles.sidebarContactLink}
                     >
                       <div className={styles.iconCircle}>
-                        <Image
-                          src={contact.icon}
-                          alt=""
-                          width={14}
-                          height={14}
-                        />
+                        <FooterIcon type={contact.iconType} className={styles.sidebarInlineIcon} />
                       </div>
                       <span>{contact.text}</span>
                     </a>
@@ -519,18 +503,15 @@ export default function BannerNav({
                       className={styles.sidebarSocialIcon}
                       aria-label={item.label}
                     >
-                      <Image
-                        src={item.icon}
-                        alt={item.label}
-                        width={18}
-                        height={18}
-                      />
+                      <FooterIcon type={item.iconType} className={styles.sidebarInlineIcon} />
                     </a>
                   ))}
                 </div>
               </div>
             </div>
           </nav>
+            </>
+          )}
         </div>
       </div>
     </>

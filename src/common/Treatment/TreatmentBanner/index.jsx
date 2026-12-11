@@ -97,12 +97,12 @@ const TreatmentBanner = ({ data, slug = "treatment" }) => {
 
   const renderGenericExplainer = () => (
     <section className={explainerClassName} aria-labelledby={explainerTitleId}>
-      <h1
+      <h2
         id={explainerTitleId}
         className={styles["treatment-explainer__title"]}
       >
         {explainer.title}
-      </h1>
+      </h2>
 
       <div className={styles["treatment-explainer__copy"]}>
         {renderExplainerParagraphs()}

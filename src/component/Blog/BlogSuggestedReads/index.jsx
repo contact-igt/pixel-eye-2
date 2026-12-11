@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./styles.module.css";
+import { buildRelatedBlogs } from "@/lib/blogSidebarData";
 
-export default function BlogSuggestedReads({ data = {}, blogs = [], currentSlug }) {
-  const reads = blogs
-    .filter((blog) => blog?.slug && blog.slug !== (data.currentSlug || currentSlug))
-    .slice(0, 3);
+export default function BlogSuggestedReads({ data = {}, blogs = [], currentSlug, currentBlog }) {
+  const reads = currentBlog
+    ? buildRelatedBlogs(currentBlog, blogs, 3)
+    : blogs.filter((blog) => blog?.slug && blog.slug !== (data.currentSlug || currentSlug)).slice(0, 3);
 
   if (!reads.length) return null;
 

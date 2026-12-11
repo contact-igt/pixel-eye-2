@@ -21,7 +21,8 @@
   transform: none;
 }
 
-.bannerCopy h1 {
+.bannerCopy h1,
+.bannerCopy h2 {
   color: #1f3068;
   font-size: clamp(32px, 4vw, 48px);
   font-weight: 500;
@@ -50,6 +51,7 @@
 
 @media (max-width: 991px) {
   .bannerCopy h1,
+  .bannerCopy h2,
   .bannerCopy p {
     color: #ffffff;
   }

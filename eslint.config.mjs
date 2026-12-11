@@ -7,6 +7,11 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // Local release-audit build outputs are generated Next.js artifacts too.
+    ".next_baseline/**",
+    ".next_phase3_*/**",
+    ".next_phase4_*/**",
+    "docs/seo/repository-recovery/isolated-candidate/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
