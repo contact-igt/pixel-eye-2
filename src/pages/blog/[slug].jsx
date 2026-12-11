@@ -1,7 +1,10 @@
 import { useEffect, useState } from "react";
 import BlogDetailPage from "@/pagecomponent/Blog/BlogDetailPage";
-import { fetchBlogBySlug, fetchPublishedBlogSlugs, fetchPublishedBlogs } from "@/lib/apiService";
+import { fetchBlogBySlug, fetchBlogBySlugResult, fetchPublishedBlogSlugs, fetchPublishedBlogsPage } from "@/lib/apiService";
 import { adaptApiBlogListToLocal, adaptApiBlogToLocal } from "@/lib/blogAdapter";
+import { fetchAllPublishedBlogItems } from "@/lib/seo/sitemap";
+import { getSharedPublishedBlogItems } from "@/lib/sharedPublishedBlogs";
+import { buildRelatedBlogs, toSuggestedBlogCard } from "@/lib/blogSidebarData";
 
 export default function BlogDetailRoute({ blog: initialBlog }) {
   const [blog, setBlog] = useState(initialBlog);
@@ -45,14 +48,25 @@ export async function getStaticPaths() {
 }
 
 export async function getStaticProps({ params }) {
-  const apiData = await fetchBlogBySlug(params.slug);
-  const blog = adaptApiBlogToLocal(apiData);
-  const relatedApiBlogs = await fetchPublishedBlogs(1, 50);
-  const suggestedBlogs = adaptApiBlogListToLocal(relatedApiBlogs).filter((item) => item.slug !== params.slug);
+  const result = await fetchBlogBySlugResult(params.slug);
 
-  if (!blog || blog.status !== "published") {
-    return { notFound: true };
+  // A genuine 404 from the API is a real 404. A temporary upstream failure must NOT become a
+  // cached 404: throwing keeps the previously generated page during ISR revalidation and
+  // avoids caching an error for first-time (fallback: "blocking") renders.
+  if (result.status === "error") {
+    throw new Error(`Blog API unavailable while generating /blog/${params.slug}`);
   }
+
+  const blog = adaptApiBlogToLocal(result.data);
+  if (!blog || blog.status !== "published") {
+    return { notFound: true, revalidate: 60 };
+  }
+
+  // Fetch complete published candidates so CMS IDs and older related articles remain resolvable.
+  // Failure throws, allowing ISR to retain the prior good page instead of replacing suggestions with an empty list.
+  const publishedApiBlogs = await getSharedPublishedBlogItems(() => fetchAllPublishedBlogItems(fetchPublishedBlogsPage));
+  const candidateBlogs = adaptApiBlogListToLocal(publishedApiBlogs);
+  const suggestedBlogs = buildRelatedBlogs(blog, candidateBlogs, 6).map(toSuggestedBlogCard).filter(Boolean);
 
   return {
     props: { blog: { ...blog, suggestedBlogs } },

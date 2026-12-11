@@ -99,7 +99,7 @@ const TreatmentCauses = ({ data, slug = "treatment" }) => {
       style={{ "--i": index }}
       key={`${item.number || item.title || "cause"}-${index}`}
     >
-      <img src={item.image} alt={item.title} />
+      <img loading="lazy" decoding="async" src={item.image} alt={item.title} />
     </article>
   );
 

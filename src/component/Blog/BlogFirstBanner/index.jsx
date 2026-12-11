@@ -8,6 +8,8 @@ export default function BlogFirstBanner({ data = {} }) {
       mobileImage={data.mobileImage}
       mobileImageMedia={data.mobileImageMedia || "(max-width: 991px)"}
       title={data.title || "Suggested Reads"}
+      // Decorative banner caption, not the page title: the page supplies its own h1 (article title / hidden listing h1).
+      titleAs="h2"
       subtitle={data.subtitle}
       rightSlot={data.nav?.rightSlot || "book"}
       navTheme={data.nav?.navTheme || "light"}

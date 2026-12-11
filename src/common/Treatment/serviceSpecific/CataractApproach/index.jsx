@@ -45,7 +45,7 @@ const CataractApproach = () => {
     >
       <div className={styles["cataract-approach__inner"]}>
         <div className={styles["cataract-approach__media"]}>
-          <img
+          <img loading="lazy" decoding="async"
             src={imageSrc}
             alt={imageAlt}
             className={styles["cataract-approach__img"]}

@@ -16,3 +16,28 @@
         margin-top: 10px;
     }
 }
+
+/* Space reserved for the client-only appointment form (measured form heights). */
+.formPlaceholder {
+    width: 100%;
+    background: #ffffff;
+    min-height: 888px;
+}
+
+@media (max-width: 1199px) {
+    .formPlaceholder {
+        min-height: 795px;
+    }
+}
+
+@media (max-width: 991px) {
+    .formPlaceholder {
+        min-height: 1100px;
+    }
+}
+
+@media (max-width: 767px) {
+    .formPlaceholder {
+        min-height: 1060px;
+    }
+}

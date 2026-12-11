@@ -1,4 +1,6 @@
-import Head from "next/head";
+import SeoTags from "@/common/Seo/SeoTags";
+import { BRAND } from "@/lib/seo/pageMeta";
+import { buildDoctorGraph } from "@/lib/seo/structuredData";
 import DoctorProfile from "@/component/Doctors/DoctorProfile";
 import {
   DOCTOR_PROFILES,
@@ -6,16 +8,17 @@ import {
 } from "@/constant/doctorProfiles";
 
 export default function DoctorProfilePage({ doctor }) {
+  const title = [doctor.name, doctor.specialty].filter(Boolean).join(" – ") + ` | ${BRAND}`;
   return (
     <>
-      <Head>
-        <title>{doctor.name} | Pixel Eye Hospital</title>
-        <meta name="description" content={doctor.summary} />
-        <link rel="canonical" href={`https://www.pixeleyehospitals.com/doctors/${doctor.id}`} />
-        <meta property="og:type" content="profile" />
-        <meta property="og:title" content={`${doctor.name} | Pixel Eye Hospital`} />
-        <meta property="og:description" content={doctor.summary} />
-      </Head>
+      <SeoTags
+        title={title}
+        description={doctor.summary}
+        path={`/doctors/${doctor.id}`}
+        ogType="profile"
+        image={doctor.image}
+        jsonLd={buildDoctorGraph(doctor)}
+      />
       <DoctorProfile doctor={doctor} />
     </>
   );

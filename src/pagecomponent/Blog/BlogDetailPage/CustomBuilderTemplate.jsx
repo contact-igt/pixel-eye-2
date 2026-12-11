@@ -25,6 +25,7 @@ export default function CustomBuilderTemplate({ blog }) {
                 variant="template-2"
                 suggestedBlogs={blog.suggestedBlogs}
                 currentSlug={blog.slug}
+                currentBlog={blog}
               />
             </article>
             <aside className={styles.sidebarColumn}>
@@ -41,6 +42,7 @@ export default function CustomBuilderTemplate({ blog }) {
               variant="template-1"
               suggestedBlogs={blog.suggestedBlogs}
               currentSlug={blog.slug}
+              currentBlog={blog}
             />
           </div>
         )}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap/dist/gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import RevealOnView from "@/common/RevealOnView";
+import AssetImage from "@/common/AssetImage";
 import { DOCTORS_CONTENT } from "@/constant/doctorsContent";
 import styles from "./styles.module.css";
 
@@ -301,10 +302,11 @@ const DoctorsList = () => {
                           className={styles.bgShape}
                           aria-hidden="true"
                         />
-                        <img
+                        <AssetImage
                           src={doctor.image.src}
                           alt={doctor.image.alt}
                           className={styles.image}
+                          loading="lazy"
                           data-doctor-image
                         />
                       </div>

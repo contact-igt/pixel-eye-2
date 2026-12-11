@@ -21,7 +21,7 @@ export default function LegalPage({ content }) {
       />
 
       <article className={styles.legalContent}>
-        <h1 className={styles.legalTitle}>{content.title}</h1>
+        <h2 className={styles.legalTitle}>{content.title}</h2>
         <div className={styles.legalIntro}>
           <p>{content.intro}</p>
         </div>

@@ -15,7 +15,16 @@
 
 # next.js
 /.next/
+/.next_baseline/
+/.next_phase*/
 /out/
+
+# local browser automation artifacts
+/.playwright-mcp/
+
+# local SEO audit evidence and archived recovery copy (keep files on disk)
+/docs/seo/
+/audit-reports/
 
 # production
 /build

@@ -31,7 +31,11 @@ export default function BlogListingPage({ blogs = [] }) {
             canonicalUrl: "/blog",
           },
         }}
+        // A category-filtered view shows a subset but canonicalises to /blog: emit the ItemList only for the full listing.
+        listingBlogs={selectedCategory ? [] : blogs}
       />
+      {/* The visible banner caption ("Suggested Reads") is an h2; this gives the listing its page-level h1. */}
+      <h1 className={styles.visuallyHidden}>Pixel Eye Hospitals Blog</h1>
       <BlogFirstBanner
         data={{
           ...BLOG_BANNER_CONTENT,

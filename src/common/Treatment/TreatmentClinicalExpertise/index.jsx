@@ -1,6 +1,8 @@
 import { useRef, useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
+import AssetImage from "@/common/AssetImage";
 import { HOME_CONTENT } from "@/constant/homeContent";
+import { getAssetObjectKey } from "@/lib/assets";
 import styles from "./styles.module.css";
 
 const specialistImagesByName = new Map(
@@ -24,7 +26,7 @@ const MultiDoctorPanel = ({ data, sectionRef, isRevealed, slug }) => (
 
       <div className={styles["clinical-expertise__panel"]}>
         {data.cardBg && (
-          <img
+          <img loading="lazy" decoding="async"
             src={data.cardBg}
             alt=""
             aria-hidden="true"
@@ -33,18 +35,33 @@ const MultiDoctorPanel = ({ data, sectionRef, isRevealed, slug }) => (
         )}
 
         <div className={styles["clinical-expertise__doctors"]}>
-          {(data.doctors || []).map((doctor, index) => (
-            <article
-              className={styles["clinical-expertise__doctor-card"]}
-              style={{ "--doctor-index": index }}
-              key={doctor.name}
-            >
+          {(data.doctors || []).map((doctor, index) => {
+            const imageSrc = specialistImagesByName.get(doctor.name) || doctor.image;
+            const imageAlt = doctor.imageAlt || doctor.name;
+
+            return (
+              <article
+                className={styles["clinical-expertise__doctor-card"]}
+                style={{ "--doctor-index": index }}
+                key={doctor.name}
+              >
               <div className={styles["clinical-expertise__doctor-unit"]}>
-                <img
-                  src={specialistImagesByName.get(doctor.name) || doctor.image}
-                  alt={doctor.imageAlt || doctor.name}
-                  className={styles["clinical-expertise__doctor-image"]}
-                />
+                {getAssetObjectKey(imageSrc) ? (
+                    <AssetImage
+                      src={imageSrc}
+                      alt={imageAlt}
+                      className={styles["clinical-expertise__doctor-image"]}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      src={imageSrc}
+                      alt={imageAlt}
+                      className={styles["clinical-expertise__doctor-image"]}
+                    />
+                  )}
                 <div className={styles["clinical-expertise__doctor-info"]}>
                   <h3>{doctor.name}</h3>
                   <p>{doctor.description}</p>
@@ -63,7 +80,8 @@ const MultiDoctorPanel = ({ data, sectionRef, isRevealed, slug }) => (
                 </div>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>

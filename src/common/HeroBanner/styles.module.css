@@ -12,6 +12,7 @@
   overflow: hidden;
   border-radius: var(--radius-hero);
   height: auto;
+  aspect-ratio: var(--hero-aspect-ratio, auto);
 }
 
 .bannerFrame > picture {
@@ -196,6 +197,7 @@
 @media (max-width : 991px) {
   .bannerFrame {
     min-height: 380px;
+    aspect-ratio: auto;
   }
 
   .title {

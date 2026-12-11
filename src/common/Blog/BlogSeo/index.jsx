@@ -1,39 +1,28 @@
-﻿import Head from "next/head";
+import SeoTags from "@/common/Seo/SeoTags";
+import { buildArticleGraph, buildBlogListingGraph } from "@/lib/seo/structuredData";
 
-export default function BlogSeo({ blog }) {
+export default function BlogSeo({ blog, listingBlogs = [] }) {
   const seo = blog?.seo || {};
   const hero = blog?.hero || {};
   const title = seo.title || hero.title || "Pixel Eye Blog";
   const description = seo.description || hero.excerpt || "Eye care insights from Pixel Eye Hospitals.";
   const ogImage = seo.ogImage || hero.coverImage;
-  const canonicalPath = seo.canonicalUrl || (blog?.slug ? `/blog/${blog.slug}` : undefined);
-  const canonicalUrl = canonicalPath?.startsWith("http") ? canonicalPath : canonicalPath ? `https://www.pixeleyehospitals.com${canonicalPath}` : undefined;
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "MedicalScholarlyArticle",
-    headline: hero.title,
-    description,
-    image: ogImage,
-    datePublished: hero.publishedAt,
-    author: hero.author?.name ? { "@type": "Organization", name: hero.author.name } : undefined,
-    reviewedBy: hero.reviewer?.name ? { "@type": "Person", name: hero.reviewer.name } : undefined,
-  };
+  // Articles always canonicalise to their resolved slug so canonical, sitemap and og:url agree.
+  // The listing page passes an explicit path via seo.canonicalUrl.
+  const path = blog?.slug ? `/blog/${blog.slug}` : seo.canonicalUrl || "/blog";
+  // Article pages get BlogPosting (+ breadcrumb, + MedicalWebPage only for a verified reviewer);
+  // the listing (no slug) gets a CollectionPage. Never article markup on the listing.
+  const jsonLd = blog?.slug ? buildArticleGraph(blog) : buildBlogListingGraph(listingBlogs);
 
   return (
-    <Head>
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
-      {seo.noIndex ? <meta name="robots" content="noindex,nofollow" /> : null}
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      {canonicalUrl ? <meta property="og:url" content={canonicalUrl} /> : null}
-      {ogImage ? <meta property="og:image" content={ogImage} /> : null}
-      <meta name="twitter:card" content="summary_large_image" />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
-    </Head>
+    <SeoTags
+      title={title}
+      description={description}
+      path={path}
+      noIndex={Boolean(seo.noIndex)}
+      ogType={blog?.slug ? "article" : "website"}
+      image={ogImage}
+      jsonLd={jsonLd}
+    />
   );
 }

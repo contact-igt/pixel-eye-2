@@ -36,7 +36,7 @@ const TreatmentApproach = ({
           {mobileImageSrc ? (
             <source media="(max-width: 767px)" srcSet={mobileImageSrc} />
           ) : null}
-          <img
+          <img loading="lazy" decoding="async"
             className={styles["treatment-approach__image"]}
             src={imageSrc}
             alt={imageAlt}

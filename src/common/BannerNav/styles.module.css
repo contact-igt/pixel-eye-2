@@ -1025,3 +1025,9 @@
     padding: 0px;
    }
 }
+
+.sidebarInlineIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
