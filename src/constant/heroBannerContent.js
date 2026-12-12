@@ -2,8 +2,8 @@ export const HERO_BANNER_CONTENT = {
   appointment: {
     image: "/assets/Appointment/appointment-banner.jpeg",
     mobileImage: "/assets/Appointment/appoinment-banner-mb.jpeg",
-    title: "Schedule The Care Your Eyes Deserve",
-    subtitle: "Tell us your concern or select your preferred specialist",
+    title: "Pixel Eye Hospital Hyderabad: Complete Eye Care and Eye Check-up",
+    subtitle: "Cataract, LASIK, squint, retina, diabetic and kids' eye care by expert eye doctors. Book your appointment today.",
     rightSlot: "nabh",
     navTheme: "light",
     cardBg: "transparent",
