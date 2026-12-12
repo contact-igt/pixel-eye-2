@@ -1,3 +1,20 @@
+const LEGACY_HTML_KEYWORDS = [
+  ["dry-?eye", "/service/dryeye"],
+  ["cataract", "/service/cataract"],
+  ["lasik|refractive|specs-removal|contoura", "/service/lasik"],
+  ["glaucoma", "/service/glaucoma"],
+  ["retina|retinopathy|vitreo", "/service/retina"],
+  ["keratoconus|cornea|c3r|cross-?linking", "/service/keratoconus"],
+  ["squint|strabismus", "/service/squint"],
+  ["pa?ediatric|child|kids", "/service/pediatric"],
+];
+
+const LEGACY_HTML_KEYWORD_REDIRECTS = LEGACY_HTML_KEYWORDS.map(([pattern, destination]) => ({
+  source: `/:legacy(.*(?:${pattern}).*)\\.html`,
+  destination,
+  permanent: true,
+}));
+
 /** @type {import('next').NextConfig} */
 const isProductionDeployment = process.env.VERCEL_ENV === "production";
 
@@ -96,6 +113,12 @@ const nextConfig = {
         destination: "/service/dryeye",
         permanent: true,
       },
+      {
+        source: "/cataract-surgery-hyderabad.html",
+        destination: "/service/cataract",
+        permanent: true,
+      },
+      ...LEGACY_HTML_KEYWORD_REDIRECTS,
     ];
   },
 };
