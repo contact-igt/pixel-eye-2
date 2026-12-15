@@ -89,6 +89,10 @@ export const SERVICE_CONTENT = {
       imageAlt: "Close view of an eye for glaucoma care",
       href: "/service/glaucoma",
       ctaStyle: "outline",
+      relatedArticle: {
+        label: "Understanding glaucoma and its early warning signs",
+        href: "/blog/what-is-glaucoma-early-signs-causes-types-and-risk-factors",
+      },
     },
   ],
 };
