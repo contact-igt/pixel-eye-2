@@ -12,13 +12,15 @@
 
 /* ── Headings ── */
 .richContent :global(h1),
+.richContent :global(h1 *),
 .richContent :global(h1 strong),
 .richContent :global(h1 span),
 .richContent :global(h2),
+.richContent :global(h2 *),
 .richContent :global(h2 strong),
 .richContent :global(h2 span) {
   margin: 1.5rem 0 0.75rem;
-  color: var(--brand-blue) !important;
+  color: #293b77 !important;
   font-family: var(--font-primary);
   font-size: 29px !important;
   font-weight: 800 !important;
@@ -28,10 +30,11 @@
 }
 
 .richContent :global(h3),
+.richContent :global(h3 *),
 .richContent :global(h3 strong),
 .richContent :global(h3 span) {
   margin: 1.2rem 0 0.6rem;
-  color: var(--brand-blue) !important;
+  color: #293b77 !important;
   font-family: var(--font-primary);
   font-size: 24px !important;
   font-weight: 700 !important;
@@ -40,10 +43,11 @@
 }
 
 .richContent :global(h4),
+.richContent :global(h4 *),
 .richContent :global(h4 strong),
 .richContent :global(h4 span) {
   margin: 1rem 0 0.45rem;
-  color: var(--brand-blue) !important;
+  color: #293b77 !important;
   font-family: var(--font-primary);
   font-size: 22px !important;
   font-weight: 700 !important;

@@ -178,6 +178,25 @@
   letter-spacing: 0;
 }
 
+.treatment-explainer__copy a {
+  color: #173b91;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.treatment-explainer__copy a:hover {
+  color: #0d2c70;
+  text-decoration-thickness: 2px;
+}
+
+.treatment-explainer__copy a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
 .treatment-explainer__copy p+p {
   margin-top: clamp(17px, 1.2vw, 22px);
 }

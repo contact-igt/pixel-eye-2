@@ -61,42 +61,54 @@
 
 /* qa_list: numbered question / answer list, always open */
 .layout_qa_list h2 {
-  margin: 0 0 20px;
-  color: var(--text-heading, #293b77);
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 400;
-  line-height: 1.2;
+  margin: 1.5rem 0 0.75rem;
+  color: var(--brand-blue);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
 }
 
 .qaList {
   display: grid;
-  gap: 8px;
+  gap: 0;
 }
 
 .qaItem h3 {
-  margin: 0 0 14px;
-  color: var(--text-heading, #293b77);
-  font-size: clamp(20px, 2.2vw, 28px);
-  font-weight: 400;
-  line-height: 1.25;
-  text-transform: uppercase;
+  margin: 1.2rem 0 0.6rem;
+  color: var(--brand-blue);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.24;
   overflow-wrap: anywhere;
 }
 
 .qaItem p {
   max-width: none;
-  margin: 0 0 18px;
+  margin: 0 0 1.2rem;
   padding: 0;
-  color: var(--text-body, #5f6f96);
-  font-size: 17px;
-  font-weight: 400;
-  line-height: 1.9;
+  color: #4b5868;
+  font-size: clamp(17px, 1.2vw, 18px);
+  font-weight: 500;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
+.qaItem:last-child p {
+  margin-bottom: 0;
+}
+
 @media (max-width: 767px) {
+  .layout_qa_list h2 {
+    font-size: 24px;
+  }
+
+  .qaItem h3 {
+    font-size: 21px;
+  }
+
   .qaItem p {
     font-size: 15px;
-    line-height: 1.75;
+    line-height: 1.7;
   }
 }

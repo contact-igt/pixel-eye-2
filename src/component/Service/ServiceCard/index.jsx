@@ -80,6 +80,11 @@ const ServiceCard = ({ section, index = 0 }) => {
 
         <motion.div className={styles.details} variants={detailsVariants}>
           <p>{section.description}</p>
+          {section.relatedArticle && (
+            <a className={styles.relatedArticle} href={section.relatedArticle.href}>
+              {section.relatedArticle.label}
+            </a>
+          )}
           <motion.div
             className={styles.ctaWrap}
             variants={detailsVariants}

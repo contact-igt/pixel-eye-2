@@ -51,6 +51,16 @@
   line-height: var(--p-lh);
 }
 
+.relatedArticle {
+  width: fit-content;
+  margin-top: 16px;
+  color: var(--text-heading);
+  font-size: var(--p-size);
+  line-height: var(--p-lh);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .ctaWrap {
   margin-top: 32px;
 }

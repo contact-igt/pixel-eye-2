@@ -25,6 +25,12 @@ export const SERVICE_GLAUCOMA_CONTENT = {
         "Glaucoma is a group of eye conditions that can damage the optic nerve, which carries visual information from the eye to the brain.",
         "It is commonly associated with increased eye pressure, but glaucoma can also occur even when eye pressure is within the normal range.",
         "If left untreated, it can slowly affect side vision and may eventually lead to permanent vision loss.",
+        {
+          before: "Glaucoma may develop without noticeable early symptoms. Learn more about the ",
+          anchor: "early signs, causes, types and risk factors of glaucoma",
+          href: "/blog/what-is-glaucoma-early-signs-causes-types-and-risk-factors",
+          after: ".",
+        },
       ],
 
       image: {
