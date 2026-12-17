@@ -6,7 +6,7 @@ export const SERVICE_CATARACT_CONTENT = {
         "At Pixel Eye Hospital, we look at cataracts as more than a condition, something to understand clearly and treat with precision.",
       image: {
         src: "/assets/Service/cataract/cataract-banner.jpeg",
-        alt: "",
+        alt: "Cataract surgery and lens care at Pixel Eye Hospitals, Hyderabad",
       },
       mobileImage: "/assets/Service/cataract/cataract-banner-mb.jpeg",
       mobileImageMedia: "(max-width: 767px)",
@@ -24,6 +24,15 @@ export const SERVICE_CATARACT_CONTENT = {
         "A cataract occurs when the eye's natural lens turns cloudy.",
         "In a healthy eye, the lens is clear and allows light to pass through, helping you see sharply. With cataract, proteins in the lens begin to clump together, reducing clarity. Light scatters, and vision becomes blurred. It may affect one or both eyes and usually develops gradually.",
         "While ageing is the most common cause, it can also result from injury, certain medications, or conditions like diabetes.",
+        {
+          segments: [
+            "Learn about ",
+            { anchor: "the different types of cataract surgery", href: "/blog/what-are-the-different-types-of-cataract-surgery" },
+            " and ",
+            { anchor: "how to decide which cataract lens suits you", href: "/blog/how-to-decide-which-cataract-lens-is-suitable-for-you" },
+            ".",
+          ],
+        },
       ],
       image: {
         src: "/assets/Service/cataract/Frame 95.png",

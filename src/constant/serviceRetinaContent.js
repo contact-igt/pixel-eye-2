@@ -6,7 +6,7 @@ export const SERVICE_RETINA_CONTENT = {
         "The retina plays a vital role in clear vision. Early diagnosis and timely treatment can help protect your sight.",
       image: {
         src: "/assets/Service/Retina/retina-banner-new.jpeg",
-        alt: "",
+        alt: "Retina care and treatment at Pixel Eye Hospitals, Hyderabad",
       },
       mobileImage: "/assets/Service/Retina/herobannermb-new.jpeg",
       mobileImageMedia: "(max-width: 767px)",
@@ -23,11 +23,20 @@ export const SERVICE_RETINA_CONTENT = {
         "Retina care focuses on diagnosing and treating diseases that affect the retina, macula, and blood vessels at the back of the eye.",
         "The retina receives light and sends visual signals to the brain.",
         "When the retina is affected by diabetes, aging, injury, inflammation, or other eye conditions, vision may become blurred, distorted, or reduced.",
+        {
+          segments: [
+            "Diabetes is a leading cause of retinal damage. Read ",
+            { anchor: "what diabetic retinopathy is", href: "/blog/what-is-diabetic-retinopathy" },
+            ", or get the facts in ",
+            { anchor: "common myths about eye injections", href: "/blog/common-myths-about-eye-injections" },
+            ".",
+          ],
+        },
       ],
 
       image: {
         src: "/assets/Service/Retina/retinahero.png",
-        alt: "Normal eye alignment and retina eye comparison",
+        alt: "Illustration of the retina at the back of the eye",
       },
     },
   },

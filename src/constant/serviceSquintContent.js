@@ -8,7 +8,7 @@ export const SERVICE_SQUINT_CONTENT = {
         "Squint can appear in childhood or adulthood and may cause eye strain, double vision, or lazy eye if left untreated. A detailed eye check-up can help identify the cause and guide proper correction.",
       image: {
         src: "/assets/Service/squint/squint_banner-new.jpeg",
-        alt: "",
+        alt: "Squint and strabismus treatment at Pixel Eye Hospitals, Hyderabad",
       },
       mobileImage: "/assets/Service/squint/herobannermb-new.jpeg",
       mobileImageMedia: "(max-width: 767px)",

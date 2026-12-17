@@ -27,6 +27,17 @@
       "This irregular shape affects how light enters the eye, leading to blurred, distorted, or fluctuating vision.",
       "It often starts with frequent changes in glass power, increasing astigmatism, glare, halos, or difficulty seeing clearly even with spectacles.",
       "A detailed corneal evaluation is needed to diagnose the condition and understand whether it is stable or progressing.",
+      {
+        segments: [
+          "Read more about ",
+          { anchor: "what keratoconus is", href: "/blog/what-is-keratoconus" },
+          ", ",
+          { anchor: "corneal cross-linking", href: "/blog/what-is-corneal-cross-linking" },
+          " and ",
+          { anchor: "options to improve vision in keratoconus", href: "/blog/what-are-the-options-to-improve-vision-in-keratoconus" },
+          ".",
+        ],
+      },
     ],
 
     image: {
