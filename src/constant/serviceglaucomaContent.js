@@ -6,7 +6,7 @@ export const SERVICE_GLAUCOMA_CONTENT = {
         "Glaucoma is a silent eye condition that can gradually damage vision if not detected and treated early.",
       image: {
         src: "/assets/Service/glaucoma/glaucoma_banner.jpeg",
-        alt: "",
+        alt: "Glaucoma treatment and eye pressure care at Pixel Eye Hospitals, Hyderabad",
       },
       mobileImage: "/assets/Service/glaucoma/glaucoma_banner_mb.jpeg",
       mobileImageMedia: "(max-width: 767px)",
@@ -35,7 +35,7 @@ export const SERVICE_GLAUCOMA_CONTENT = {
 
       image: {
         src: "/assets/Service/glaucoma/herobanner1.png",
-        alt: "Normal eye alignment and squint eye comparison",
+        alt: "Illustration comparing a healthy optic nerve with glaucoma damage",
       },
     },
   },

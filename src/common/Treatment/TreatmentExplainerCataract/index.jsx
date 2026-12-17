@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ExplainerParagraph from "@/common/Treatment/ExplainerParagraph";
 import styles from "./styles.module.css";
 
 const TreatmentExplainerCataract = ({ explainer, slug = "treatment" }) => {
@@ -44,7 +45,7 @@ const TreatmentExplainerCataract = ({ explainer, slug = "treatment" }) => {
           {explainer.title}
         </h2>
         {explainer.paragraphs.map((paragraph, index) => (
-          <p key={`cataract-explainer-paragraph-${index}`}>{paragraph}</p>
+          <ExplainerParagraph key={`cataract-explainer-paragraph-${index}`} paragraph={paragraph} />
         ))}
       </div>
 

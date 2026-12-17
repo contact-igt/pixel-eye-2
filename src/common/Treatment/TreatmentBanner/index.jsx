@@ -5,6 +5,7 @@ import TreatmentExplainerCataract from "@/common/Treatment/TreatmentExplainerCat
 import TreatmentExplainerSquint from "@/common/Treatment/TreatmentExplainerSquint";
 import TreatmentExplainerKeratoconus from "@/common/Treatment/TreatmentExplainerKeratoconus";
 import TreatmentExplainerLasik from "@/common/Treatment/TreatmentExplainerLasik";
+import ExplainerParagraph from "@/common/Treatment/ExplainerParagraph";
 import styles from "./styles.module.css";
 
 const TreatmentBanner = ({ data, slug = "treatment" }) => {
@@ -92,17 +93,10 @@ const TreatmentBanner = ({ data, slug = "treatment" }) => {
 
   const renderExplainerParagraphs = () =>
     explainer.paragraphs.map((paragraph, index) => (
-      <p key={`explainer-paragraph-${index}`}>
-        {typeof paragraph === "string" ? (
-          paragraph
-        ) : (
-          <>
-            {paragraph.before}
-            <a href={paragraph.href}>{paragraph.anchor}</a>
-            {paragraph.after}
-          </>
-        )}
-      </p>
+      <ExplainerParagraph
+        key={`explainer-paragraph-${index}`}
+        paragraph={paragraph}
+      />
     ));
 
   const renderGenericExplainer = () => (

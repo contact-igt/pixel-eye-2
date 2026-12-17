@@ -21,6 +21,15 @@
         "It can also happen when the natural tear film does not have the right balance of water, oil and mucus.",
         "Dry eye may be temporary, but persistent symptoms often require professional evaluation and ongoing care.",
         "Without a stable tear film, the surface of the eye may become irritated, inflamed and uncomfortable. Some people may also experience fluctuating or blurred vision.",
+        {
+          segments: [
+            "Learn about ",
+            { anchor: "the different types of dry eye", href: "/blog/what-are-the-different-types-of-dry-eye" },
+            " and ",
+            { anchor: "the treatment options we offer", href: "/blog/what-treatment-options-do-we-offer-for-dry-eye" },
+            ".",
+          ],
+        },
       ],
       image: {
         src: "/assets/Service/dryeye/Rectangle 99 (1).png",

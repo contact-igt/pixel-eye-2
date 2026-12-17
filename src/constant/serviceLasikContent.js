@@ -38,6 +38,15 @@ export const SERVICE_LASIK_CONTENT = {
       paragraphs: [
         "LASIK is a laser vision correction procedure used to treat common refractive errors such as nearsightedness, farsightedness, and astigmatism.",
         "During the procedure, the cornea is reshaped with a precise laser so that light focuses more accurately on the retina, helping improve vision without depending fully on glasses or contact lenses.",
+        {
+          segments: [
+            "Find out ",
+            { anchor: "how laser vision correction is planned", href: "/blog/how-is-laser-vision-correction-planned" },
+            " and ",
+            { anchor: "how SMILE, PRK and LASIK differ", href: "/blog/smile-vs-prk-vs-lasik-what-is-the-difference" },
+            ".",
+          ],
+        },
       ],
     },
     comparison: {

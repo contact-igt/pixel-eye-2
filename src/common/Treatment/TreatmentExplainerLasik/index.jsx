@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ExplainerParagraph from "@/common/Treatment/ExplainerParagraph";
 import styles from "./styles.module.css";
 
 const TreatmentExplainerLasik = ({ explainer }) => {
@@ -8,7 +9,7 @@ const TreatmentExplainerLasik = ({ explainer }) => {
     <section className={styles.explainer}>
       <div className={styles.copy}>
         {explainer.paragraphs.map((paragraph, index) => (
-          <p key={`lasik-explainer-paragraph-${index}`}>{paragraph}</p>
+          <ExplainerParagraph key={`lasik-explainer-paragraph-${index}`} paragraph={paragraph} />
         ))}
 
         {explainer.loader && (
