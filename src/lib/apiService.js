@@ -10,6 +10,14 @@ import { UpstreamHttpError, withBoundedRetry } from "./boundedRetry.js";
 
 const configuredApiBase = typeof config.api.base === 'string' ? config.api.base.trim() : '';
 const API_BASE = configuredApiBase.startsWith('http://') || configuredApiBase.startsWith('https://') ? (configuredApiBase.endsWith('/') ? configuredApiBase.slice(0, -1) : configuredApiBase) : 'http://localhost:5000/api/v1';
+const CLIENT_PUBLIC_ID = typeof config.clientPublicId === 'string' ? config.clientPublicId.trim() : '';
+
+function publicClientPath(resource, suffix = '') {
+  if (!CLIENT_PUBLIC_ID) throw new Error('NEXT_PUBLIC_CLIENT_PUBLIC_ID must be configured for public blog requests');
+  // The current production API still serves the client-scoped legacy aliases. The
+  // backend in this workspace also supports them and resolves the same public UUID.
+  return `/public/${resource}${suffix}?client_public_id=${encodeURIComponent(CLIENT_PUBLIC_ID)}`;
+}
 
 function apiUrl(path) {
   const normalizedPath = path.startsWith('/') ? path : '/' + path;
@@ -31,7 +39,7 @@ if (!API_BASE) {
  */
 export async function fetchBlogBySlug(slug) {
   try {
-    const res = await fetch(apiUrl(`/public/blogs/${encodeURIComponent(slug)}`), {
+    const res = await fetch(apiUrl(publicClientPath('blogs', `/${encodeURIComponent(slug)}`)), {
       next: { revalidate: 60 },
     });
     if (!res.ok) return null;
@@ -54,7 +62,7 @@ export async function fetchBlogBySlug(slug) {
 export async function fetchBlogBySlugResult(slug) {
   try {
     return await withBoundedRetry(async () => {
-      const res = await fetch(apiUrl(`/public/blogs/${encodeURIComponent(slug)}`), {
+      const res = await fetch(apiUrl(publicClientPath('blogs', `/${encodeURIComponent(slug)}`)), {
         next: { revalidate: 60 },
         signal: AbortSignal.timeout(10000),
       });
@@ -83,7 +91,7 @@ export async function fetchBlogBySlugResult(slug) {
  */
 export async function fetchPublishedBlogsPage(page = 1, limit = 100, signal) {
   const timeout = AbortSignal.timeout(8000);
-  const res = await fetch(apiUrl(`/public/blogs?page=${page}&limit=${limit}`), {
+  const res = await fetch(apiUrl(`${publicClientPath('blogs')}&page=${page}&limit=${limit}`), {
     signal: signal ? AbortSignal.any([timeout, signal]) : timeout,
   });
   if (!res.ok) throw new UpstreamHttpError(`Blog API responded with HTTP ${res.status}`, res.status);
@@ -123,7 +131,7 @@ export async function fetchPublishedBlogSlugs() {
  */
 export async function fetchPublishedBlogs(page = 1, limit = 20) {
   try {
-    const res = await fetch(apiUrl(`/public/blogs?page=${page}&limit=${limit}`));
+    const res = await fetch(apiUrl(`${publicClientPath('blogs')}&page=${page}&limit=${limit}`));
     if (!res.ok) return [];
     const json = await res.json();
     if (!json.success || !json.data) return [];
@@ -172,7 +180,7 @@ async function postJson(path, body, { credentials = false } = {}) {
  * @param {{ email: string, consent: boolean, consentVersion?: string, source?: string }} payload
  */
 export async function subscribeToNewsletter({ email, consent, consentVersion = "v1", source = "blog_detail" }) {
-  return postJson("/public/newsletter/subscribe", {
+  return postJson(publicClientPath('newsletter', '/subscribe'), {
     email,
     consent,
     consent_version: consentVersion,
@@ -185,11 +193,11 @@ export async function subscribeToNewsletter({ email, consent, consentVersion = "
  * @param {string} token — raw token, never logged
  */
 export async function verifyNewsletterSubscription(token) {
-  return postJson("/public/newsletter/verify", { token });
+  return postJson(publicClientPath('newsletter', '/verify'), { token });
 }
 
 export async function confirmNewsletterResubscription(token) {
-  return postJson("/public/newsletter/resubscribe/confirm", { token });
+  return postJson(publicClientPath('newsletter', '/resubscribe/confirm'), { token });
 }
 
 /**
@@ -198,7 +206,7 @@ export async function confirmNewsletterResubscription(token) {
  * @param {string} token — raw token, never logged
  */
 export async function unsubscribeNewsletter(token) {
-  return postJson("/public/newsletter/unsubscribe", { token });
+  return postJson(publicClientPath('newsletter', '/unsubscribe'), { token });
 }
 
 /**
@@ -208,5 +216,5 @@ export async function unsubscribeNewsletter(token) {
  * @param {"yes"|"no"} responseValue
  */
 export async function submitBlogFeedback(slug, responseValue) {
-  return postJson(`/public/blogs/${encodeURIComponent(slug)}/feedback`, { response: responseValue }, { credentials: true });
+  return postJson(publicClientPath('blogs', `/${encodeURIComponent(slug)}/feedback`), { response: responseValue }, { credentials: true });
 }

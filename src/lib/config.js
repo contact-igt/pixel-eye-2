@@ -6,7 +6,7 @@
  */
 
 const ENV = process.env.VERCEL === '1' ? 'production' : (process.env.NEXT_PUBLIC_ENV || 'local');
-const FALLBACK_API_URL = 'https://pixel-eye-blog-production.up.railway.app/api/v1';
+const FALLBACK_API_URL = 'https://invictusblogcrm-production.up.railway.app/api/v1';
 
 const getApiUrl = () => {
   const urls = {
@@ -28,6 +28,7 @@ const getApiUrl = () => {
 
 const API_URL = getApiUrl();
 const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || 'Pixel Eye Blog';
+const CLIENT_PUBLIC_ID = (process.env.NEXT_PUBLIC_CLIENT_PUBLIC_ID || '').trim();
 
 const config = {
   env: ENV,
@@ -35,13 +36,14 @@ const config = {
   isLocal: ENV === 'local',
   isProd: ENV === 'production',
   apiUrl: API_URL,
+  clientPublicId: CLIENT_PUBLIC_ID,
   appName: APP_NAME,
 
   api: {
     base: API_URL,
     endpoints: {
-      getBlogs: `${API_URL}/public/blogs`,
-      getBlogBySlug: (slug) => `${API_URL}/public/blogs/${slug}`,
+      getBlogs: `${API_URL}/public/blogs?client_public_id=${encodeURIComponent(CLIENT_PUBLIC_ID)}`,
+      getBlogBySlug: (slug) => `${API_URL}/public/blogs/${encodeURIComponent(slug)}?client_public_id=${encodeURIComponent(CLIENT_PUBLIC_ID)}`,
     },
   },
 
