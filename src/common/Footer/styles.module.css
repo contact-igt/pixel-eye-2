@@ -152,6 +152,21 @@
   z-index: 2;
 }
 
+.credit {
+  display: block;
+  margin-top: 4px;
+  color: #fff;
+  text-wrap: balance;
+}
+
+@media (min-width: 900px) {
+  .credit {
+    display: inline-block;
+    margin: 0 0 0 14px;
+    padding-left: 14px;
+    border-left: 1px solid #bfcaed66;
+  }
+}
 .copyBar p {
   margin: 0;
   padding: 11px 18px;

@@ -81,7 +81,7 @@ export default function Footer() {
         />
 
         <div className={styles.copyBar}>
-          <p>{copyright}</p>
+          <p>{copyright}<span className={styles.credit}>Powered by Invictus Global Tech Pvt Ltd</span></p>
         </div>
       </div>
     </footer>
