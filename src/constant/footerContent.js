@@ -67,5 +67,5 @@ export const FOOTER_CONTENT = {
   ],
   plainLogo: "/assets/Footer/plain-logo.png",
   copyright:
-    "\u00A9 2023 Pixel Eye Hospital (a unit of Blue Eye Care Services Pvt Ltd.). All Rights Reserved.",
+    "\u00A9 2026 Pixel Eye Hospital (a unit of Blue Eye Care Services Pvt Ltd.). All Rights Reserved.",
 };
